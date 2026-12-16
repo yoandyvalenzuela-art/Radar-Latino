@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { fill, getDictionary } from "@/i18n/dictionaries";
-import { getActiveCities, getCategories, searchBusinesses } from "@/lib/data";
+import { getActiveCities, getCategories, getSubcategories, searchBusinesses } from "@/lib/data";
 import { parseLocationInput } from "@/lib/validation";
 import { SearchForm } from "@/components/SearchForm";
 import { BusinessCard } from "@/components/BusinessCard";
@@ -26,7 +26,9 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
 
   const [dict, categories, cities] = await Promise.all([getDictionary(lang), getCategories(lang), getActiveCities()]);
   const location = parseLocationInput(donde, cities);
-  const validCategory = categories.some((c) => c.slug === categoria) ? categoria : undefined;
+  const validCategory = /^[a-z0-9-]{1,60}$/.test(categoria) ? categoria : undefined;
+  const parentSlug = categories.some((c) => c.slug === validCategory) ? validCategory : undefined;
+  const subcategories = parentSlug ? await getSubcategories(parentSlug, lang) : [];
   const results = location.unknown
     ? []
     : await searchBusinesses({ q, category: validCategory, city: location.citySlug, postalPrefix: location.postalPrefix });
@@ -37,6 +39,16 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
       <div className="mt-6">
         <SearchForm lang={lang} dict={dict} categories={categories} defaults={{ donde, categoria: validCategory, q }} />
       </div>
+
+      {subcategories.length > 0 && (
+        <nav aria-label={dict.search.subcategories} className="mt-5 flex flex-wrap items-center gap-2">
+          <span className="text-sm font-semibold text-muted">{dict.search.subcategories}:</span>
+          {subcategories.map((s) => {
+            const qs = new URLSearchParams({ ...(donde && { donde }), ...(q && { q }), categoria: s.slug });
+            return <Link key={s.slug} href={`/${lang}/buscar?${qs}`} className="rounded-full bg-white px-3 py-1.5 text-sm ring-1 ring-sand hover:ring-terracotta">{s.name}</Link>;
+          })}
+        </nav>
+      )}
 
       {location.unknown && (
         <p role="status" className="mt-6 rounded-2xl bg-sun/20 p-4 text-sm">

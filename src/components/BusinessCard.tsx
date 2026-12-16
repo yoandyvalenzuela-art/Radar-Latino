@@ -7,11 +7,10 @@ import type { Locale } from "@/i18n/config";
 
 export function BusinessCard({ b, lang, dict }: { b: Card; lang: Locale; dict: Dictionary }) {
   return (
-    <article className="flex flex-col rounded-3xl bg-white p-5 ring-1 ring-sand transition hover:-translate-y-0.5 hover:shadow-md">
+    <article className="relative flex flex-col rounded-3xl bg-white p-5 ring-1 ring-sand transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="flex items-start justify-between gap-2">
         <h3 className="text-lg font-bold">
-          {/* La página de ficha llega en la etapa 2; hasta entonces el enlace lleva a la búsqueda del negocio. */}
-          <Link href={`/${lang}/buscar?q=${encodeURIComponent(b.name)}`} className="hover:underline">
+          <Link href={`/${lang}/negocio/${b.slug}`} className="after:absolute after:inset-0 hover:underline">
             {b.name}
           </Link>
         </h3>

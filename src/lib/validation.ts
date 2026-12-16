@@ -153,3 +153,40 @@ export function parseLocationInput(
     cities.find((c) => norm(c.name).startsWith(wanted));
   return match ? { citySlug: match.slug } : { unknown: value };
 }
+
+export type ContactInput = { name: string; email: string; phone: string | null; message: string; kind: "contact_form" | "quote" | "reservation" };
+
+export function validateContact(form: FormData): ValidationResult<ContactInput> {
+  const errors: FieldErrors = {};
+  const name = text(form, "name");
+  const email = text(form, "email").toLowerCase();
+  const phone = text(form, "phone");
+  const message = text(form, "message");
+  const kind = text(form, "kind") as ContactInput["kind"];
+  if (name.length < 2 || name.length > 120) errors.name = "required";
+  if (!EMAIL_RE.test(email)) errors.email = "invalid";
+  if (phone && !PHONE_RE.test(phone)) errors.phone = "invalid";
+  if (message.length < 5) errors.message = "required";
+  if (message.length > 2000) errors.message = "too_long";
+  if (!["contact_form", "quote", "reservation"].includes(kind)) errors.kind = "invalid";
+  if (form.get("privacy") !== "on") errors.privacy = "required";
+  if (Object.keys(errors).length) return { ok: false, errors };
+  return { ok: true, data: { name, email, phone: optional(phone), message, kind } };
+}
+
+export type DataRequestInput = { kind: "rectification" | "erasure" | "objection" | "access"; requester_name: string; requester_email: string; details: string | null };
+
+export function validateDataRequest(form: FormData): ValidationResult<DataRequestInput> {
+  const errors: FieldErrors = {};
+  const kind = text(form, "kind") as DataRequestInput["kind"];
+  const requester_name = text(form, "requester_name");
+  const requester_email = text(form, "requester_email").toLowerCase();
+  const details = text(form, "details");
+  if (!["rectification", "erasure", "objection", "access"].includes(kind)) errors.kind = "required";
+  if (requester_name.length < 2 || requester_name.length > 120) errors.requester_name = "required";
+  if (!EMAIL_RE.test(requester_email)) errors.requester_email = "invalid";
+  if (details.length > 2000) errors.details = "too_long";
+  if (form.get("privacy") !== "on") errors.privacy = "required";
+  if (Object.keys(errors).length) return { ok: false, errors };
+  return { ok: true, data: { kind, requester_name, requester_email, details: optional(details) } };
+}

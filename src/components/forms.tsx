@@ -18,15 +18,15 @@ export type FormTexts = {
 };
 
 export function Field({
-  name, label, errors, texts, required, type = "text", multiline, placeholder, autoComplete,
+  name, label, errors, texts, required, type = "text", multiline, placeholder, autoComplete, defaultValue,
 }: {
   name: string; label: string; errors?: Errors; texts: FormTexts; required?: boolean; type?: string;
-  multiline?: boolean; placeholder?: string; autoComplete?: string;
+  multiline?: boolean; placeholder?: string; autoComplete?: string; defaultValue?: string;
 }) {
   const err = errors?.[name];
   const cls = `mt-1 w-full rounded-xl border bg-white px-3 py-2.5 outline-none focus:border-terracotta ${err ? "border-red-600" : "border-sand"}`;
   const common = {
-    id: name, name, required, placeholder, autoComplete,
+    id: name, name, required, placeholder, autoComplete, defaultValue,
     "aria-invalid": err ? true : undefined,
     "aria-describedby": err ? `${name}-error` : undefined,
     className: cls,

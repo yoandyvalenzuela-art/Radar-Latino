@@ -28,7 +28,8 @@
     "noResultsTitle": "Todavía no hay negocios publicados con esta búsqueda.",
     "noResultsBody": "Vecino acaba de empezar y solo publicamos negocios reales y revisados. ¿Conoces uno que debería estar aquí?",
     "unknownCity": "Aún no cubrimos «{city}». Por ahora estamos en: {cities}.",
-    "distance": "a {km} km"
+    "distance": "a {km} km",
+    "subcategories": "Afina la búsqueda"
   },
   "home": {
     "categoriesTitle": "Explora por categoría",
@@ -44,7 +45,10 @@
     "ownerTitle": "¿Tienes un negocio latino en Alemania?",
     "ownerBody": "Aparece gratis en Vecino o reclama la ficha que ya existe para gestionarla tú."
   },
-  "categories": { "title": "Categorías", "intro": "Todas las categorías de Vecino. Elige una para ver los negocios publicados." },
+  "categories": {
+    "title": "Categorías",
+    "intro": "Todas las categorías de Vecino. Elige una para ver los negocios publicados."
+  },
   "forms": {
     "required": "Obligatorio",
     "optional": "opcional",
@@ -100,5 +104,78 @@
     "impressumMissing": "Los datos del responsable aún no están configurados.",
     "privacyTitle": "Política de privacidad"
   },
-  "plans": { "pro": "PRO", "plus": "PLUS" }
+  "plans": {
+    "pro": "PRO",
+    "plus": "PLUS"
+  },
+  "business": {
+    "whatsapp": "WhatsApp",
+    "call": "Llamar",
+    "website": "Página web",
+    "onlineShop": "Tienda online",
+    "booking": "Reservar",
+    "directions": "Cómo llegar",
+    "about": "Sobre el negocio",
+    "story": "Conoce este negocio",
+    "products": "Productos y servicios",
+    "offers": "Promociones",
+    "until": "hasta el {date}",
+    "hours": "Horario",
+    "closed": "Cerrado",
+    "languages": "Idiomas",
+    "address": "Dirección",
+    "serviceArea": "Zona de servicio",
+    "contact": "Contacto",
+    "map": "Mapa",
+    "photos": "Fotos",
+    "otherLanguage": "Este negocio solo tiene texto en otro idioma por ahora.",
+    "isYours": "¿Es tu negocio?",
+    "claim": "Reclama esta ficha para gestionarla",
+    "correct": "Corregir o retirar esta ficha",
+    "contactTitle": "Escribe al negocio",
+    "contactIntro": "Tu mensaje llega directamente al email del negocio. Vecino no cobra comisiones.",
+    "kind": "Motivo",
+    "kindContact": "Consulta",
+    "kindQuote": "Pedir presupuesto",
+    "kindReservation": "Solicitar reserva",
+    "yourName": "Tu nombre",
+    "yourEmail": "Tu email",
+    "yourPhone": "Tu teléfono",
+    "message": "Mensaje",
+    "contactPrivacy": "Acepto que Vecino envíe estos datos al negocio y los guarde 90 días. Ver <a>privacidad</a>.",
+    "sent": "Mensaje enviado.",
+    "sentBody": "El negocio te responderá directamente.",
+    "sourceOsm": "Algunos datos proceden de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL).",
+    "weekdays": [
+      "Lunes",
+      "Martes",
+      "Miércoles",
+      "Jueves",
+      "Viernes",
+      "Sábado",
+      "Domingo"
+    ],
+    "langNames": {
+      "es": "Español",
+      "de": "Alemán",
+      "en": "Inglés",
+      "pt": "Portugués"
+    },
+    "whatsappText": "Hola, os he encontrado en Vecino."
+  },
+  "dataRequest": {
+    "title": "Corregir o retirar una ficha",
+    "intro": "Si eres responsable de un negocio que aparece en Vecino, o un dato es incorrecto, cuéntanos qué quieres cambiar. Respondemos en un máximo de 30 días.",
+    "business": "Negocio",
+    "kind": "Qué necesitas",
+    "rectification": "Corregir datos",
+    "erasure": "Retirar la ficha",
+    "objection": "Oponerme a que aparezca",
+    "access": "Saber qué datos tenéis",
+    "yourName": "Tu nombre",
+    "yourEmail": "Tu email",
+    "details": "Detalles",
+    "successTitle": "Solicitud recibida.",
+    "successBody": "La revisaremos y te responderemos por email en un máximo de 30 días."
+  }
 }

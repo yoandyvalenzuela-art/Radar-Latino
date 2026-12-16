@@ -28,7 +28,8 @@
     "noResultsTitle": "Für diese Suche gibt es noch keine veröffentlichten Unternehmen.",
     "noResultsBody": "Vecino ist gerade gestartet und veröffentlicht nur echte, geprüfte Unternehmen. Kennst du eines, das hier fehlt?",
     "unknownCity": "„{city}“ ist noch nicht dabei. Aktuell sind wir in: {cities}.",
-    "distance": "{km} km entfernt"
+    "distance": "{km} km entfernt",
+    "subcategories": "Suche verfeinern"
   },
   "home": {
     "categoriesTitle": "Nach Kategorie entdecken",
@@ -44,7 +45,10 @@
     "ownerTitle": "Du hast ein lateinamerikanisches Unternehmen in Deutschland?",
     "ownerBody": "Erscheine kostenlos auf Vecino oder übernimm deinen bestehenden Eintrag, um ihn selbst zu verwalten."
   },
-  "categories": { "title": "Kategorien", "intro": "Alle Kategorien auf Vecino. Wähle eine, um die veröffentlichten Unternehmen zu sehen." },
+  "categories": {
+    "title": "Kategorien",
+    "intro": "Alle Kategorien auf Vecino. Wähle eine, um die veröffentlichten Unternehmen zu sehen."
+  },
   "forms": {
     "required": "Pflichtfeld",
     "optional": "optional",
@@ -100,5 +104,78 @@
     "impressumMissing": "Die Angaben zum Verantwortlichen sind noch nicht hinterlegt.",
     "privacyTitle": "Datenschutzerklärung"
   },
-  "plans": { "pro": "PRO", "plus": "PLUS" }
+  "plans": {
+    "pro": "PRO",
+    "plus": "PLUS"
+  },
+  "business": {
+    "whatsapp": "WhatsApp",
+    "call": "Anrufen",
+    "website": "Website",
+    "onlineShop": "Onlineshop",
+    "booking": "Reservieren",
+    "directions": "Route",
+    "about": "Über das Unternehmen",
+    "story": "Lerne dieses Unternehmen kennen",
+    "products": "Produkte und Leistungen",
+    "offers": "Angebote",
+    "until": "bis {date}",
+    "hours": "Öffnungszeiten",
+    "closed": "Geschlossen",
+    "languages": "Sprachen",
+    "address": "Adresse",
+    "serviceArea": "Einsatzgebiet",
+    "contact": "Kontakt",
+    "map": "Karte",
+    "photos": "Fotos",
+    "otherLanguage": "Dieses Unternehmen hat bisher nur Text in einer anderen Sprache.",
+    "isYours": "Ist das dein Unternehmen?",
+    "claim": "Übernimm diesen Eintrag, um ihn zu verwalten",
+    "correct": "Eintrag berichtigen oder entfernen",
+    "contactTitle": "Schreib dem Unternehmen",
+    "contactIntro": "Deine Nachricht geht direkt an die E-Mail des Unternehmens. Vecino nimmt keine Provision.",
+    "kind": "Anliegen",
+    "kindContact": "Anfrage",
+    "kindQuote": "Angebot anfragen",
+    "kindReservation": "Reservierung anfragen",
+    "yourName": "Dein Name",
+    "yourEmail": "Deine E-Mail",
+    "yourPhone": "Deine Telefonnummer",
+    "message": "Nachricht",
+    "contactPrivacy": "Ich bin einverstanden, dass Vecino diese Daten an das Unternehmen sendet und 90 Tage speichert. Siehe <a>Datenschutz</a>.",
+    "sent": "Nachricht gesendet.",
+    "sentBody": "Das Unternehmen antwortet dir direkt.",
+    "sourceOsm": "Einige Angaben stammen aus OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL).",
+    "weekdays": [
+      "Montag",
+      "Dienstag",
+      "Mittwoch",
+      "Donnerstag",
+      "Freitag",
+      "Samstag",
+      "Sonntag"
+    ],
+    "langNames": {
+      "es": "Spanisch",
+      "de": "Deutsch",
+      "en": "Englisch",
+      "pt": "Portugiesisch"
+    },
+    "whatsappText": "Hallo, ich habe euch auf Vecino gefunden."
+  },
+  "dataRequest": {
+    "title": "Eintrag berichtigen oder entfernen",
+    "intro": "Wenn du für ein Unternehmen auf Vecino verantwortlich bist oder eine Angabe falsch ist, sag uns, was geändert werden soll. Wir antworten innerhalb von 30 Tagen.",
+    "business": "Unternehmen",
+    "kind": "Was brauchst du?",
+    "rectification": "Angaben berichtigen",
+    "erasure": "Eintrag entfernen",
+    "objection": "Der Veröffentlichung widersprechen",
+    "access": "Auskunft über gespeicherte Daten",
+    "yourName": "Dein Name",
+    "yourEmail": "Deine E-Mail",
+    "details": "Details",
+    "successTitle": "Anfrage erhalten.",
+    "successBody": "Wir prüfen sie und antworten dir innerhalb von 30 Tagen per E-Mail."
+  }
 }

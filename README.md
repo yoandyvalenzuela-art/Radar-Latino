@@ -2,7 +2,7 @@
 
 El escaparate digital de los pequeños negocios latinos en Alemania. Web en español y alemán, hecha con Next.js, Supabase (PostgreSQL) y Tailwind CSS.
 
-Estado: **etapa 1** (identidad, portada, buscador, categorías, formularios de alta y reclamación, páginas legales). La propuesta de arquitectura completa está en el documento del proyecto.
+Estado: **etapa 2** terminada (fichas de negocio, panel mínimo de administración, subcategorías, estadísticas). La propuesta de arquitectura completa está en el documento del proyecto.
 
 ## Qué funciona ya
 
@@ -12,6 +12,11 @@ Estado: **etapa 1** (identidad, portada, buscador, categorías, formularios de a
 - "Añadir negocio" y "Reclamar ficha": guardan la solicitud en la base de datos (estado `new`) y avisan por email al administrador si Resend está configurado. Tienen protección básica contra robots.
 - Impressum (datos por variables de entorno) y política de privacidad en los dos idiomas.
 - Las secciones con negocios ("Recién descubiertos") se ocultan mientras no haya negocios publicados. No hay datos inventados.
+- **Ficha de cada negocio** (`/es/negocio/<slug>`): fotos, descripción, "Conoce este negocio", productos, promociones vigentes, horario, idiomas, mapa de OpenStreetMap, botones de WhatsApp, llamada, web, tienda, reservas y cómo llegar, y formulario de contacto (consulta, presupuesto o reserva) que llega al email del negocio.
+- **Subcategorías** (50) en los dos idiomas, para afinar la búsqueda.
+- **Corregir o retirar una ficha** (`/es/solicitud-datos`): crea una solicitud RGPD con plazo de 30 días y avisa al administrador.
+- **Estadísticas sin cookies:** visitas por ficha y día (`page_views`) y clics por tipo (`leads`). No se guarda IP ni navegador. Los clics pasan por `/api/ir`, que solo redirige a canales guardados en la base de datos.
+- **Panel de administración** (`/admin`): acceso con email y contraseña; lista de negocios, propuestas, reclamaciones y solicitudes RGPD; alta y edición de fichas con categorías, horario, textos ES/DE, coordenadas, fotos y **fuente obligatoria** de los datos. Una ficha solo se publica con categoría, ciudad y fuente.
 
 ## Requisitos
 
@@ -57,11 +62,18 @@ npm run lint && npm run typecheck
 
 ## Primer administrador
 
-Hasta que llegue el panel (etapa 3), las solicitudes se revisan en Supabase (*Table Editor*): `business_submissions` (altas propuestas) y `claims` (reclamaciones). Para convertir tu usuario en administrador, después de registrarte:
+1. En Supabase: *Authentication > Users > Add user* con tu email y una contraseña larga (marca "Auto Confirm User").
+2. En *SQL Editor*:
+   ```sql
+   update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'tu-correo@ejemplo.com');
+   ```
+3. Entra en `https://tu-dominio/admin`.
 
-```sql
-update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'tu-correo@ejemplo.com');
-```
+En Supabase, desactiva el registro público (*Authentication > Sign In / Providers > Allow new users to sign up*) hasta que llegue el panel de propietarios (etapa 5).
+
+## Dar de alta un negocio
+
+En `/admin` > *Nuevo negocio*. Reglas: solo negocios reales; datos que el propio negocio ha publicado o te ha dado; indica siempre la fuente; no deduzcas el origen de nadie por su nombre. Las coordenadas se copian de openstreetmap.org (clic derecho > *Mostrar dirección*). Las fotos solo con permiso del negocio. Desde una propuesta recibida, usa *Crear ficha desde esta propuesta*.
 
 ## Copias de seguridad
 
@@ -79,14 +91,18 @@ update public.profiles set role = 'admin' where id = (select id from auth.users 
 
 - **Cambios en la base de datos:** siempre con una migración nueva (`npx supabase migration new nombre`), probada en local con `npm run db:reset` y luego `npm run db:push`. Nunca edites a mano tablas de producción sin dejar migración.
 - **Dependencias:** una vez al mes, `npm outdated`, actualiza, y ejecuta todas las pruebas antes de publicar.
-- **Plazos RGPD:** revisa cada semana las solicitudes pendientes; las de rectificación o borrado tienen 30 días (`data_requests.due_at`).
+- **Plazos RGPD:** el panel muestra arriba las solicitudes pendientes con su fecha límite (30 días).
+- **Mensajes de contacto:** se guardan 90 días. Mientras no haya tarea automática (etapa 7), ejecuta una vez al mes en el *SQL Editor*: `select public.purge_old_lead_payloads();`
+- **Emails:** sin `RESEND_API_KEY`, en producción el formulario de contacto de las fichas muestra un error en vez de fingir que envió el mensaje. `VECINO_EMAIL_REQUIRED=false` solo existe para las pruebas automáticas.
 - **Traducciones:** los textos están en `src/i18n/dictionaries/es.json` y `de.json`. Para añadir un idioma: crea el archivo, añádelo en `src/i18n/config.ts` y `src/i18n/dictionaries.ts`.
 - **Precios de los planes:** tabla `plans` (en céntimos). Se podrán cambiar desde el panel en la etapa 3.
 
 ## Estructura
 
 ```
-src/app/[lang]/        páginas (portada, buscar, categorias, anadir-negocio, reclamar-ficha, impressum, privacidad)
+src/app/[lang]/        páginas públicas (portada, buscar, categorias, negocio/[slug], anadir-negocio, reclamar-ficha, solicitud-datos, impressum, privacidad)
+src/app/admin/         panel de administración
+src/app/api/ir/        registro de clics y redirección a WhatsApp, teléfono, web…
 src/components/        cabecera, pie, buscador, formularios, logotipo
 src/i18n/              idiomas y textos
 src/lib/               acceso a datos, validación, acciones de formulario, avisos por email
@@ -97,4 +113,4 @@ tests/                 pruebas unitarias, de base de datos y de navegador
 
 ## Costes
 
-Desarrollo: unos 1 €/mes (dominio). Lanzamiento: unos 30–50 €/mes (Supabase Pro 25 $, Vercel Pro 20 $ o Cloudflare 5 $). Ninguna API de pago se usa en la etapa 1.
+Desarrollo: unos 1 €/mes (dominio). Lanzamiento: unos 30–50 €/mes (Supabase Pro 25 $, Vercel Pro 20 $ o Cloudflare 5 $). Ninguna API de pago se usa en las etapas 1 y 2. Los mapas usan las teselas gratuitas de OpenStreetMap (con atribución); si el tráfico crece mucho habrá que pasar a un proveedor de teselas.
