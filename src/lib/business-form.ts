@@ -53,6 +53,7 @@ export type BusinessPayload = {
   hours: { weekday: number; opens: string; closes: string }[];
   source: { kind: string; url: string | null; license: string | null } | null;
   submission_id: string | null;
+  candidate_id: string | null;
 };
 
 const s = (f: FormData, k: string) => {
@@ -160,6 +161,7 @@ export function parseBusinessForm(f: FormData): { ok: true; data: BusinessPayloa
       lat, lng, phone, whatsapp, website, email: orNull(email), online_shop_url, booking_url, social_links,
       languages: languages.length ? languages : ["es"], visibility_level, category_ids, translations, hours, source,
       submission_id: orNull(s(f, "submission_id")),
+      candidate_id: orNull(s(f, "candidate_id")),
     },
   };
 }

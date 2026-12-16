@@ -23,6 +23,7 @@ function StatusButtons({ table, id }: { table: string; id: string }) {
 
 export default async function AdminHome() {
   const { supabase, user } = await requireAdmin();
+  const { count: pendingCandidates } = await supabase.from("discovery_candidates").select("id", { count: "exact", head: true }).eq("decision", "new");
   const [biz, subs, claims, reqs] = await Promise.all([
     supabase.from("businesses").select("id, name, slug, status, cities(name), updated_at").order("updated_at", { ascending: false }).limit(200),
     supabase.from("business_submissions").select("*").in("status", ["new", "in_review"]).order("created_at"),
@@ -34,12 +35,21 @@ export default async function AdminHome() {
     <div className="space-y-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-extrabold">Panel</h1>
-        <div className="flex items-center gap-3 text-sm">
+        <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="text-muted">{user.email}</span>
           <form action={signOut}><button className="rounded-full border border-sand px-3 py-1.5 hover:bg-sand">Salir</button></form>
+          <Link href="/admin/descubrimiento" className="rounded-full border border-sand px-3 py-1.5 hover:bg-sand">Descubrimiento</Link>
+          <Link href="/admin/estadisticas" className="rounded-full border border-sand px-3 py-1.5 hover:bg-sand">Estadísticas</Link>
+          <Link href="/admin/planes" className="rounded-full border border-sand px-3 py-1.5 hover:bg-sand">Planes</Link>
           <Link href="/admin/negocios/nuevo" className="rounded-full bg-terracotta px-4 py-2 font-semibold text-white">Nuevo negocio</Link>
         </div>
       </div>
+
+      {(pendingCandidates ?? 0) > 0 && (
+        <Link href="/admin/descubrimiento" className="block rounded-2xl bg-sun/30 p-4 font-semibold hover:bg-sun/40">
+          {pendingCandidates} negocios descubiertos esperan tu revisión →
+        </Link>
+      )}
 
       {(reqs.data?.length ?? 0) > 0 && (
         <section>

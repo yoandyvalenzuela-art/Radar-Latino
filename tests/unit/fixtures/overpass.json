@@ -1,0 +1,14 @@
+{
+  "elements": [
+    { "type": "node", "id": 101, "lat": 48.776, "lon": 9.18,
+      "tags": { "name": "Prueba Taquería", "amenity": "restaurant", "cuisine": "mexican;burger",
+        "addr:street": "Teststraße", "addr:housenumber": "1", "addr:postcode": "70173", "addr:city": "Stuttgart",
+        "phone": "+49 711 000000", "opening_hours": "Mo-Fr 11:00-22:00" } },
+    { "type": "way", "id": 202, "center": { "lat": 48.5, "lon": 9.2 },
+      "tags": { "name": "Tienda Prueba", "shop": "convenience", "description": "Productos latinos y más" } },
+    { "type": "node", "id": 303, "lat": 48.1, "lon": 9.1, "tags": { "amenity": "restaurant", "cuisine": "peruvian" } },
+    { "type": "node", "id": 404, "lat": 48.1, "lon": 9.1, "tags": { "name": "Alter Laden", "disused:shop": "yes", "cuisine": "cuban" } },
+    { "type": "node", "id": 505, "lat": 48.1, "lon": 9.1, "tags": { "name": "Bäckerei Müller", "shop": "bakery" } },
+    { "type": "node", "id": 606, "lat": 48.2, "lon": 9.3, "tags": { "name": "Café Arepa Test", "amenity": "cafe" } }
+  ]
+}

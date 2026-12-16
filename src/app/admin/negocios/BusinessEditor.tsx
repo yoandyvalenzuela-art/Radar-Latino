@@ -11,6 +11,7 @@ export type EditorInitial = {
   languages?: string[]; visibility_level?: number | null; category_ids?: number[];
   translations?: Record<string, { description?: string | null; story?: string | null; products_services?: string | null }>;
   hours?: { weekday: number; opens: string; closes: string }[]; submission_id?: string; description_hint?: string | null;
+  candidate_id?: string; source_kind?: string; source_url?: string; duplicates?: { id: string; name: string; reason: string }[];
 };
 type Cat = { id: number; name: string; children: { id: number; name: string }[] };
 
@@ -49,6 +50,15 @@ export function BusinessEditor({ initial, cities, categories }: { initial: Edito
       )}
       <input type="hidden" name="id" value={initial.id ?? ""} />
       <input type="hidden" name="submission_id" value={initial.submission_id ?? ""} />
+      <input type="hidden" name="candidate_id" value={initial.candidate_id ?? ""} />
+      {initial.duplicates && initial.duplicates.length > 0 && (
+        <div role="status" className="rounded-xl bg-sun/30 p-4 text-sm">
+          <p className="font-semibold">Posibles duplicados:</p>
+          <ul className="mt-1 list-disc pl-5">
+            {initial.duplicates.map((d) => <li key={d.id}><a href={`/admin/negocios/${d.id}`} className="underline">{d.name}</a> ({d.reason})</li>)}
+          </ul>
+        </div>
+      )}
 
       <fieldset className={box}>
         <legend className="px-1 text-lg font-bold">Datos básicos</legend>
@@ -172,7 +182,7 @@ export function BusinessEditor({ initial, cities, categories }: { initial: Edito
         <p className="text-sm text-muted">Obligatorio al crear: de dónde salen estos datos. Así puedes responder a cualquier solicitud de rectificación.</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <F label="Tipo de fuente" name="source_kind" errors={e}>
-            <select id="source_kind" name="source_kind" defaultValue={initial.submission_id ? "submission" : ""} className={input}>
+            <select id="source_kind" name="source_kind" defaultValue={initial.source_kind ?? (initial.submission_id ? "submission" : "")} className={input}>
               <option value="">{initial.id ? "Sin cambios" : "Elige"}</option>
               <option value="owner">El propietario me dio los datos</option>
               <option value="submission">Propuesta recibida en Vecino</option>
@@ -182,7 +192,7 @@ export function BusinessEditor({ initial, cities, categories }: { initial: Edito
               <option value="manual">Otra (explica en la URL o nota)</option>
             </select>
           </F>
-          <F label="Enlace o nota de la fuente" name="source_url" errors={e}><input id="source_url" name="source_url" className={input} /></F>
+          <F label="Enlace o nota de la fuente" name="source_url" errors={e}><input id="source_url" name="source_url" defaultValue={initial.source_url ?? ""} className={input} /></F>
         </div>
       </fieldset>
 

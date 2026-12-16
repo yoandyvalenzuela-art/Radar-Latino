@@ -28,11 +28,13 @@ export async function saveBusiness(_prev: AdminFormState, form: FormData): Promi
   const { supabase } = await requireAdmin();
   const parsed = parseBusinessForm(form);
   if (!parsed.ok) return { status: "invalid", errors: parsed.errors };
-  const { data: id, error } = await supabase.rpc("admin_save_business", { p: parsed.data });
+  const { candidate_id, ...payload } = parsed.data;
+  const { data: id, error } = await supabase.rpc("admin_save_business", { p: payload });
   if (error) {
     const message = error.code === "23505" ? "Ya existe un negocio con esa dirección (slug). Cambia el slug." : error.message;
     return { status: "error", message };
   }
+  if (candidate_id) await supabase.rpc("link_candidate", { p_candidate: candidate_id, p_business: id });
   revalidatePath("/", "layout");
   redirect(`/admin/negocios/${id}?guardado=1`);
 }
@@ -81,4 +83,36 @@ export async function setRequestStatus(form: FormData) {
   if (!["in_review", "accepted", "rejected", "done"].includes(status)) return;
   await supabase.from(table).update({ status }).eq("id", String(form.get("id")));
   revalidatePath("/admin");
+}
+
+export async function addOffer(form: FormData) {
+  const { supabase } = await requireAdmin();
+  const businessId = String(form.get("business_id"));
+  const v = (k: string) => String(form.get(k) ?? "").trim().slice(0, 300) || null;
+  if (!v("title_es") && !v("title_de")) redirect(`/admin/negocios/${businessId}`);
+  await supabase.from("offers").insert({
+    business_id: businessId, title_es: v("title_es"), title_de: v("title_de"),
+    description_es: v("description_es"), description_de: v("description_de"), valid_from: v("valid_from"), valid_until: v("valid_until"),
+  });
+  revalidatePath("/", "layout");
+  redirect(`/admin/negocios/${businessId}`);
+}
+
+export async function deleteOffer(form: FormData) {
+  const { supabase } = await requireAdmin();
+  await supabase.from("offers").delete().eq("id", String(form.get("offer_id")));
+  revalidatePath("/", "layout");
+  redirect(`/admin/negocios/${String(form.get("business_id"))}`);
+}
+
+export async function savePlanPrices(form: FormData) {
+  const { supabase } = await requireAdmin();
+  for (const code of ["pro", "plus"] as const) {
+    const euros = Number(String(form.get(code) ?? "").replace(",", "."));
+    if (Number.isFinite(euros) && euros >= 0 && euros < 10000) {
+      await supabase.from("plans").update({ monthly_price_cents: Math.round(euros * 100) }).eq("code", code);
+    }
+  }
+  revalidatePath("/admin/planes");
+  redirect("/admin/planes?guardado=1");
 }
