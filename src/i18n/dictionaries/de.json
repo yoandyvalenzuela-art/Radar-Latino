@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "title": "VECINO · Lateinamerikanische Unternehmen in Deutschland",
+    "description": "Entdecke kleine lateinamerikanische Unternehmen in Deutschland: Restaurants, Läden, Selbstständige und Dienstleistungen auf Spanisch in deiner Nähe."
+  },
+  "nav": {
+    "categories": "Kategorien",
+    "addBusiness": "Unternehmen eintragen",
+    "claim": "Eintrag übernehmen",
+    "language": "Sprache",
+    "skip": "Zum Inhalt springen"
+  },
+  "hero": {
+    "title": "Entdecke die lateinamerikanischen Unternehmen, die Deutschland besonders machen.",
+    "subtitle": "Unterstütze kleine Gründerinnen und Gründer. Finde neue Orte, Produkte und Dienstleistungen in deiner Nähe.",
+    "region": "Wir starten in Baden-Württemberg"
+  },
+  "search": {
+    "location": "Stadt oder Postleitzahl",
+    "locationPlaceholder": "Stuttgart, 72764…",
+    "category": "Kategorie",
+    "allCategories": "Alle Kategorien",
+    "what": "Was suchst du?",
+    "whatPlaceholder": "Arepas, Friseur, Übersetzer…",
+    "submit": "Suchen",
+    "title": "Unternehmen suchen",
+    "resultsFor": "Ergebnisse",
+    "noResultsTitle": "Für diese Suche gibt es noch keine veröffentlichten Unternehmen.",
+    "noResultsBody": "Vecino ist gerade gestartet und veröffentlicht nur echte, geprüfte Unternehmen. Kennst du eines, das hier fehlt?",
+    "unknownCity": "„{city}“ ist noch nicht dabei. Aktuell sind wir in: {cities}.",
+    "distance": "{km} km entfernt"
+  },
+  "home": {
+    "categoriesTitle": "Nach Kategorie entdecken",
+    "allCategories": "Alle Kategorien ansehen",
+    "recentTitle": "Neu entdeckt",
+    "howTitle": "So funktioniert Vecino",
+    "how1Title": "Wir entdecken",
+    "how1Body": "Wir suchen kleine lateinamerikanische Unternehmen mit wenig Online-Präsenz – in öffentlichen, rechtlich zulässigen Quellen.",
+    "how2Title": "Wir prüfen",
+    "how2Body": "Jeder Eintrag wird von einem Menschen geprüft, bevor er erscheint. Keine erfundenen Unternehmen.",
+    "how3Title": "Wir verbinden",
+    "how3Body": "Du kontaktierst das Unternehmen direkt per WhatsApp, Telefon oder Formular. Ohne Vermittler, ohne Provision.",
+    "ownerTitle": "Du hast ein lateinamerikanisches Unternehmen in Deutschland?",
+    "ownerBody": "Erscheine kostenlos auf Vecino oder übernimm deinen bestehenden Eintrag, um ihn selbst zu verwalten."
+  },
+  "categories": { "title": "Kategorien", "intro": "Alle Kategorien auf Vecino. Wähle eine, um die veröffentlichten Unternehmen zu sehen." },
+  "forms": {
+    "required": "Pflichtfeld",
+    "optional": "optional",
+    "privacy": "Ich habe die <a>Datenschutzerklärung</a> gelesen und bin einverstanden, dass Vecino diese Daten zur Prüfung der Anfrage speichert.",
+    "send": "Senden",
+    "sending": "Wird gesendet…",
+    "errorSummary": "Bitte prüfe die markierten Felder.",
+    "serverError": "Die Anfrage konnte nicht gespeichert werden. Bitte versuche es in ein paar Minuten erneut.",
+    "errors": {
+      "required": "Dieses Feld ist erforderlich.",
+      "invalid": "Das Format ist ungültig.",
+      "too_long": "Der Text ist zu lang."
+    }
+  },
+  "add": {
+    "title": "Unternehmen eintragen",
+    "intro": "Schlage ein lateinamerikanisches Unternehmen in Deutschland vor – dein eigenes oder eines, das du kennst. Wir prüfen es von Hand, bevor wir es veröffentlichen.",
+    "businessName": "Name des Unternehmens",
+    "city": "Stadt",
+    "category": "Kategorie",
+    "chooseCategory": "Kategorie wählen",
+    "website": "Website oder Profil",
+    "phone": "Geschäftliche Telefonnummer",
+    "description": "Was bietet dieses Unternehmen an?",
+    "yourName": "Dein Name",
+    "yourEmail": "Deine E-Mail",
+    "isOwner": "Ich bin Inhaber/in oder arbeite in diesem Unternehmen",
+    "successTitle": "Danke! Wir haben deinen Vorschlag erhalten.",
+    "successBody": "Wir prüfen ihn in den nächsten Tagen. Wenn du Inhaber/in bist, melden wir uns, um den Eintrag zu vervollständigen."
+  },
+  "claim": {
+    "title": "Eintrag übernehmen",
+    "intro": "Wenn dein Unternehmen schon auf Vecino ist oder du es nach der Veröffentlichung selbst verwalten möchtest, hinterlasse deine Daten. Wir prüfen, ob du verantwortlich bist, bevor du Zugang erhältst.",
+    "businessName": "Name des Unternehmens",
+    "city": "Stadt",
+    "yourName": "Dein Name",
+    "yourEmail": "Deine E-Mail",
+    "yourPhone": "Deine Telefonnummer",
+    "role": "Deine Rolle im Unternehmen",
+    "rolePlaceholder": "Inhaberin, Geschäftsführer…",
+    "message": "Nachricht",
+    "successTitle": "Anfrage erhalten.",
+    "successBody": "Wir melden uns, um zu prüfen, ob du für das Unternehmen verantwortlich bist. Meist reicht ein Anruf unter der Geschäftsnummer oder eine E-Mail von der Firmendomain."
+  },
+  "footer": {
+    "tagline": "Das Schaufenster für kleine lateinamerikanische Unternehmen in Deutschland.",
+    "impressum": "Impressum",
+    "privacy": "Datenschutz",
+    "rights": "Keine Provisionen. Keine erfundenen Unternehmen."
+  },
+  "legal": {
+    "impressumTitle": "Impressum",
+    "impressumMissing": "Die Angaben zum Verantwortlichen sind noch nicht hinterlegt.",
+    "privacyTitle": "Datenschutzerklärung"
+  },
+  "plans": { "pro": "PRO", "plus": "PLUS" }
+}

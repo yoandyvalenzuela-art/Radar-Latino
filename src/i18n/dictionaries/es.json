@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "title": "VECINO · Negocios latinos en Alemania",
+    "description": "Descubre pequeños negocios latinos en Alemania: restaurantes, tiendas, profesionales y servicios en español cerca de ti."
+  },
+  "nav": {
+    "categories": "Categorías",
+    "addBusiness": "Añadir negocio",
+    "claim": "Reclamar ficha",
+    "language": "Idioma",
+    "skip": "Saltar al contenido"
+  },
+  "hero": {
+    "title": "Descubre los negocios latinos que hacen especial a Alemania.",
+    "subtitle": "Apoya a los pequeños emprendedores. Encuentra nuevos lugares, productos y servicios cerca de ti.",
+    "region": "Empezamos en Baden-Württemberg"
+  },
+  "search": {
+    "location": "Ciudad o código postal",
+    "locationPlaceholder": "Stuttgart, 72764…",
+    "category": "Categoría",
+    "allCategories": "Todas las categorías",
+    "what": "¿Qué buscas?",
+    "whatPlaceholder": "arepas, peluquería, traductor…",
+    "submit": "Buscar",
+    "title": "Buscar negocios",
+    "resultsFor": "Resultados",
+    "noResultsTitle": "Todavía no hay negocios publicados con esta búsqueda.",
+    "noResultsBody": "Vecino acaba de empezar y solo publicamos negocios reales y revisados. ¿Conoces uno que debería estar aquí?",
+    "unknownCity": "Aún no cubrimos «{city}». Por ahora estamos en: {cities}.",
+    "distance": "a {km} km"
+  },
+  "home": {
+    "categoriesTitle": "Explora por categoría",
+    "allCategories": "Ver todas las categorías",
+    "recentTitle": "Recién descubiertos",
+    "howTitle": "Cómo funciona Vecino",
+    "how1Title": "Descubrimos",
+    "how1Body": "Buscamos pequeños negocios latinos con poca presencia en Internet, en fuentes públicas y legales.",
+    "how2Title": "Revisamos",
+    "how2Body": "Cada ficha la revisa una persona antes de publicarse. Nada de negocios inventados.",
+    "how3Title": "Te conectamos",
+    "how3Body": "Contactas directamente con el negocio por WhatsApp, teléfono o formulario. Sin intermediarios ni comisiones.",
+    "ownerTitle": "¿Tienes un negocio latino en Alemania?",
+    "ownerBody": "Aparece gratis en Vecino o reclama la ficha que ya existe para gestionarla tú."
+  },
+  "categories": { "title": "Categorías", "intro": "Todas las categorías de Vecino. Elige una para ver los negocios publicados." },
+  "forms": {
+    "required": "Obligatorio",
+    "optional": "opcional",
+    "privacy": "He leído la <a>política de privacidad</a> y acepto que Vecino guarde estos datos para revisar la solicitud.",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "errorSummary": "Revisa los campos marcados.",
+    "serverError": "No hemos podido guardar la solicitud. Inténtalo de nuevo en unos minutos.",
+    "errors": {
+      "required": "Este campo es obligatorio.",
+      "invalid": "El formato no es válido.",
+      "too_long": "El texto es demasiado largo."
+    }
+  },
+  "add": {
+    "title": "Añadir un negocio",
+    "intro": "Propón un negocio latino en Alemania, sea tuyo o de alguien que conoces. Lo revisamos a mano antes de publicarlo.",
+    "businessName": "Nombre del negocio",
+    "city": "Ciudad",
+    "category": "Categoría",
+    "chooseCategory": "Elige una categoría",
+    "website": "Página web o perfil",
+    "phone": "Teléfono comercial",
+    "description": "¿Qué ofrece este negocio?",
+    "yourName": "Tu nombre",
+    "yourEmail": "Tu email",
+    "isOwner": "Soy el propietario o trabajo en este negocio",
+    "successTitle": "¡Gracias! Hemos recibido tu propuesta.",
+    "successBody": "La revisaremos en los próximos días. Si eres el propietario, te escribiremos para completar la ficha."
+  },
+  "claim": {
+    "title": "Reclamar una ficha",
+    "intro": "Si tu negocio ya aparece en Vecino, o quieres gestionarlo tú cuando lo publiquemos, déjanos tus datos. Comprobaremos que eres responsable del negocio antes de darte acceso.",
+    "businessName": "Nombre del negocio",
+    "city": "Ciudad",
+    "yourName": "Tu nombre",
+    "yourEmail": "Tu email",
+    "yourPhone": "Tu teléfono",
+    "role": "Tu función en el negocio",
+    "rolePlaceholder": "Propietaria, gerente…",
+    "message": "Mensaje",
+    "successTitle": "Solicitud recibida.",
+    "successBody": "Te escribiremos para verificar que eres responsable del negocio. Suele bastar con una llamada al teléfono del negocio o un email desde su dominio."
+  },
+  "footer": {
+    "tagline": "El escaparate de los pequeños negocios latinos en Alemania.",
+    "impressum": "Impressum",
+    "privacy": "Privacidad",
+    "rights": "Sin comisiones. Sin negocios inventados."
+  },
+  "legal": {
+    "impressumTitle": "Impressum",
+    "impressumMissing": "Los datos del responsable aún no están configurados.",
+    "privacyTitle": "Política de privacidad"
+  },
+  "plans": { "pro": "PRO", "plus": "PLUS" }
+}
