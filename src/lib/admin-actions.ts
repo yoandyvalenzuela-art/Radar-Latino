@@ -5,6 +5,8 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin, sessionClient } from "@/lib/supabase/session";
 import { parseBusinessForm } from "@/lib/business-form";
 import type { FieldErrors } from "@/lib/validation";
+import { sendEmail } from "@/lib/notify";
+import { claimReviewedEmail } from "@/lib/owner-emails";
 
 export type AdminFormState = { status: "idle" | "invalid" | "error"; errors?: FieldErrors; message?: string };
 
@@ -39,7 +41,7 @@ export async function saveBusiness(_prev: AdminFormState, form: FormData): Promi
   redirect(`/admin/negocios/${id}?guardado=1`);
 }
 
-const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
 const PHOTO_TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
 export async function uploadPhoto(form: FormData) {
@@ -113,6 +115,62 @@ export async function savePlanPrices(form: FormData) {
       await supabase.from("plans").update({ monthly_price_cents: Math.round(euros * 100) }).eq("code", code);
     }
   }
+  for (const code of ["free", "pro", "plus"] as const) {
+    const n = (k: string) => {
+      const v = Number(form.get(`${code}_${k}`));
+      return Number.isInteger(v) && v >= 0 && v <= 100 ? v : 0;
+    };
+    const b = (k: string) => form.get(`${code}_${k}`) === "on";
+    await supabase.from("plans").update({
+      limits: {
+        max_photos: n("max_photos"), max_offers: n("max_offers"), extended_profile: b("extended_profile"),
+        social_links: b("social_links"), stats: b("stats"), contact_stats: b("contact_stats"),
+      },
+    }).eq("code", code);
+  }
   revalidatePath("/admin/planes");
   redirect("/admin/planes?guardado=1");
+}
+
+// Propietarios (etapa 5) ---------------------------------------------------------------------
+
+export async function reviewClaim(form: FormData) {
+  const { supabase } = await requireAdmin();
+  const approve = form.get("decision") === "approve";
+  const note = String(form.get("note") ?? "").trim().slice(0, 500) || null;
+  const { data, error } = await supabase.rpc("admin_review_claim", { p_claim: String(form.get("id")), p_approve: approve, p_note: note });
+  if (error) redirect(`/admin?reclamacion=error`);
+  const r = data?.[0] as { claimant_email: string; locale: string; business_name: string } | undefined;
+  if (r) {
+    const mail = claimReviewedEmail(r.locale, r.business_name, approve, note);
+    await sendEmail({ to: r.claimant_email, subject: mail.subject, text: mail.text });
+  }
+  revalidatePath("/admin");
+  redirect(`/admin?reclamacion=${approve ? "aprobada" : "rechazada"}`);
+}
+
+export async function setBusinessPlan(form: FormData) {
+  const { supabase } = await requireAdmin();
+  const id = String(form.get("business_id"));
+  const plan = String(form.get("plan"));
+  if (!["free", "pro", "plus"].includes(plan)) redirect(`/admin/negocios/${id}`);
+  await supabase.rpc("admin_set_plan", { p_business: id, p_plan: plan });
+  revalidatePath("/", "layout");
+  redirect(`/admin/negocios/${id}?plan=ok`);
+}
+
+export async function removeOwner(form: FormData) {
+  const { supabase, user } = await requireAdmin();
+  const id = String(form.get("business_id"));
+  const userId = String(form.get("user_id"));
+  await supabase.from("business_owners").delete().eq("business_id", id).eq("user_id", userId);
+  await supabase.from("audit_log").insert({ actor: user.id, action: "remove_owner", entity: "business", entity_id: id, after: { user_id: userId } });
+  redirect(`/admin/negocios/${id}`);
+}
+
+export async function closePlanRequest(form: FormData) {
+  const { supabase } = await requireAdmin();
+  await supabase.from("plan_requests").update({ status: "rejected" }).eq("id", String(form.get("id")));
+  revalidatePath("/admin");
+  redirect("/admin");
 }

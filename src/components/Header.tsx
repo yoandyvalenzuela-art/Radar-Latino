@@ -18,8 +18,8 @@ export function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           <Link href={`/${lang}/categorias`} className="hidden rounded-full px-3 py-2 hover:bg-sand sm:inline-block">
             {dict.nav.categories}
           </Link>
-          <Link href={`/${lang}/reclamar-ficha`} className="hidden rounded-full px-3 py-2 hover:bg-sand md:inline-block">
-            {dict.nav.claim}
+          <Link href={`/${lang}/propietarios`} className="hidden rounded-full px-3 py-2 hover:bg-sand md:inline-block">
+            {dict.owner.navLink}
           </Link>
           <Link
             href={`/${lang}/anadir-negocio`}

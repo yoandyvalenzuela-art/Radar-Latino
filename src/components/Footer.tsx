@@ -16,6 +16,7 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           <Link href={`/${lang}/categorias`} className="hover:underline">{dict.nav.categories}</Link>
           <Link href={`/${lang}/anadir-negocio`} className="hover:underline">{dict.nav.addBusiness}</Link>
           <Link href={`/${lang}/reclamar-ficha`} className="hover:underline">{dict.nav.claim}</Link>
+          <Link href={`/${lang}/propietarios`} className="hover:underline">{dict.owner.navLink}</Link>
           <Link href={`/${lang}/impressum`} className="hover:underline">{dict.footer.impressum}</Link>
           <Link href={`/${lang}/privacidad`} className="hover:underline">{dict.footer.privacy}</Link>
         </nav>

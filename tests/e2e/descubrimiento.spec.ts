@@ -103,12 +103,29 @@ test("precios de los planes y estadísticas", async ({ page }) => {
   await login(page);
   await page.goto("/admin/planes");
   await page.getByLabel("RADAR LATINO PRO (€/mes)").fill("21,50");
-  await page.getByRole("button", { name: "Guardar precios" }).click();
-  await expect(page.getByText("Precios guardados.")).toBeVisible();
+  await page.getByRole("button", { name: "Guardar planes" }).click();
+  await expect(page.getByText("Planes guardados.")).toBeVisible();
   await expect(page.getByLabel("RADAR LATINO PRO (€/mes)")).toHaveValue("21.50");
   await page.getByLabel("RADAR LATINO PRO (€/mes)").fill("-3");
-  await page.getByRole("button", { name: "Guardar precios" }).click();
+  await page.getByRole("button", { name: "Guardar planes" }).click();
   await expect(page.getByLabel("RADAR LATINO PRO (€/mes)")).toHaveValue("21.50");
+
+  // Límites del panel del propietario, configurables por plan.
+  await page.goto("/admin/planes");
+  await page.getByLabel("Fotos máximas PRO").fill("12");
+  await page.getByLabel("Redes sociales Gratis").check();
+  await page.getByRole("button", { name: "Guardar planes" }).click();
+  await page.waitForURL(/guardado=1/);
+  await page.goto("/admin/planes");
+  await expect(page.getByLabel("Fotos máximas PRO")).toHaveValue("12");
+  await expect(page.getByLabel("Redes sociales Gratis")).toBeChecked();
+  await page.getByLabel("Fotos máximas PRO").fill("10");
+  await page.getByLabel("Redes sociales Gratis").uncheck();
+  await page.getByRole("button", { name: "Guardar planes" }).click();
+  await page.waitForURL(/guardado=1/);
+  await page.goto("/admin/planes");
+  await expect(page.getByLabel("Fotos máximas PRO")).toHaveValue("10");
+  await expect(page.getByLabel("Redes sociales Gratis")).not.toBeChecked();
 
   await page.goto("/admin/estadisticas");
   await expect(page.getByRole("heading", { name: "Estadísticas" })).toBeVisible();

@@ -2,7 +2,7 @@
 
 El escaparate digital de los pequeños negocios latinos en Alemania. Web en español y alemán, hecha con Next.js, Supabase (PostgreSQL) y Tailwind CSS.
 
-Estado: **etapas 1 a 4** terminadas (web pública, fichas, panel de administración completo y descubrimiento automático de negocios). La propuesta de arquitectura completa está en el documento del proyecto.
+Estado: **etapas 1 a 5** terminadas (web pública, fichas, panel de administración completo, descubrimiento automático de negocios y panel del propietario). La propuesta de arquitectura completa está en el documento del proyecto.
 
 ## Qué funciona ya
 
@@ -19,6 +19,7 @@ Estado: **etapas 1 a 4** terminadas (web pública, fichas, panel de administraci
 - **Panel de administración** (`/admin`): acceso con email y contraseña; lista de negocios, propuestas, reclamaciones y solicitudes RGPD; alta y edición de fichas con categorías, horario, textos ES/DE, coordenadas, fotos y **fuente obligatoria** de los datos. Una ficha solo se publica con categoría, ciudad y fuente.
 - **Panel completo (etapa 3):** promociones por ficha, precios de los planes PRO y PLUS (`/admin/planes`), estadísticas de visitas, clics y mensajes por negocio con descarga CSV (`/admin/estadisticas`) y aviso de **posibles duplicados** (mismo teléfono o WhatsApp, misma web, o nombre parecido a menos de 150 m) al crear o editar una ficha.
 - **Descubrimiento automático (etapa 4):** ver la sección siguiente.
+- **Panel del propietario (etapa 5):** ver la sección «Panel del propietario».
 
 ## Descubrimiento automático
 
@@ -40,6 +41,37 @@ curl -H "Authorization: Bearer $CRON_SECRET" "https://TU-DOMINIO/api/cron/descub
 **Google Places (opcional, apagado):** solo pide identificadores de lugar (`X-Goog-FieldMask: places.id`). Google factura esa llamada como *Text Search Essentials (IDs Only)*, que en su lista de precios figura sin coste. Aun así necesita una cuenta de Google Cloud con facturación activada. Las condiciones de Google solo permiten guardar el identificador, así que los datos de la ficha se verifican en la web del negocio o con el dueño. Para activarlo: crea una clave de API restringida a *Places API (New)*, ponla en `GOOGLE_MAPS_API_KEY`, pon un tope de cuota en Google Cloud y marca *Activar Google Places* en el panel (con un máximo de llamadas al mes). **Revisa la lista de precios de Google antes de activarlo**, porque puede cambiar.
 
 **Antes de publicar un negocio descubierto:** compruébalo (web, llamada o visita). Al publicar datos que no te ha dado el propio negocio, el RGPD (art. 14) obliga a informarle: avísale de que tiene una ficha y de cómo corregirla o retirarla (`/solicitud-datos`). No le envíes publicidad por email sin su permiso (UWG § 7): el primer contacto debe ser informativo.
+
+## Panel del propietario
+
+En `/es/propietarios` (o `/de/propietarios`). Enlace «Soy propietario» en el menú y en el pie.
+
+1. **Cuenta:** el dueño se registra con nombre, email y contraseña (mínimo 10 caracteres). Supabase le envía un email de confirmación. También puede recuperar la contraseña y **borrar su cuenta** (se borran la cuenta, sus reclamaciones y su acceso a las fichas; las fichas siguen publicadas).
+2. **Reclamar la ficha:** busca su negocio y elige cómo demostrar que es suyo:
+   - **Código al email del negocio** (el que figura en la ficha): 6 cifras, caduca en 30 minutos, máximo 5 intentos y 5 envíos. Solo el servidor genera el código; nunca llega al navegador de quien reclama.
+   - **Llamada al teléfono del negocio** (el de la ficha, no el del solicitante).
+   - **Otra forma**, explicada en el mensaje.
+3. **Aprobación:** en `/admin` > *Reclamaciones de ficha* ves el método y si el código se confirmó. *Aprobar y dar acceso* le da la ficha y le avisa por email. Siempre decide una persona: confirmar el código no da acceso por sí solo.
+4. **Gestionar:** el dueño cambia contacto, web, tienda, reservas, idiomas, horario y textos en ES y DE; sube fotos (la primera es la portada), publica promociones y ve sus estadísticas (visitas y clics por día y por botón, con descarga CSV). Los cambios se publican al momento, quedan en `audit_log` y te avisan por email. Nombre, dirección, ciudad y categorías solo los cambia el administrador (el dueño los pide con el formulario de corrección).
+5. **Planes:** qué incluye cada plan se edita en `/admin/planes` (fotos máximas, promociones activas, historia y productos, redes sociales, estadísticas, estadísticas de mensajes). Valores iniciales:
+
+   | | Gratis | PRO | PLUS |
+   |---|---|---|---|
+   | Fotos | 1 | 10 | 30 |
+   | Promociones activas | 0 | 3 | 10 |
+   | Historia y productos, redes sociales | no | sí | sí |
+   | Estadísticas de visitas y clics (CSV) | no | sí | sí |
+   | Estadísticas de mensajes | no | no | sí |
+
+   Los límites se comprueban en la base de datos, no solo en la pantalla. Si bajas un límite, el negocio conserva lo que ya tenía pero no puede añadir más. **Todavía no se cobra nada:** el dueño pulsa *Quiero este plan*, te llega un aviso y la petición aparece en `/admin`; tú hablas con el negocio y cambias el plan en su ficha (*Plan y propietarios*). Stripe llega en la etapa 6.
+
+**Configurar en Supabase (producción):**
+- *Authentication > Sign In / Providers*: activa **Allow new users to sign up** y deja activado **Confirm email**.
+- *Authentication > URL Configuration*: *Site URL* = tu dominio, y añade `https://TU-DOMINIO/api/auth/callback` en *Redirect URLs*.
+- *Authentication > Emails > SMTP Settings*: configura el SMTP de Resend (el servidor de correo de prueba de Supabase solo envía unos pocos emails por hora).
+- `SUPABASE_SECRET_KEY` es necesaria para el código de verificación y para borrar cuentas.
+
+**Probar en local:** el registro no pide confirmación de email. Sin `RESEND_API_KEY`, el código de verificación se escribe en el log del servidor (`[reclamación] código de prueba…`), solo fuera de producción.
 
 ## Requisitos
 
@@ -67,6 +99,7 @@ set -a; . ./.env.local; set +a
 npm run test:db              # seguridad de la base de datos y duplicados (necesita db:start)
 npm run build
 PW_CHANNEL=chrome npm run test:e2e   # navegador real, escritorio y móvil (o: npx playwright install chromium)
+# Con un Chromium ya instalado en otra ruta: PW_EXECUTABLE=/ruta/a/chromium npm run test:e2e
 # Las pruebas de descubrimiento usan un servidor local (tests/e2e/fixtures) que simula OpenStreetMap y la web de un negocio.
 npm run lint && npm run typecheck
 ```
@@ -94,7 +127,7 @@ npm run lint && npm run typecheck
    ```
 3. Entra en `https://tu-dominio/admin`.
 
-En Supabase, desactiva el registro público (*Authentication > Sign In / Providers > Allow new users to sign up*) hasta que llegue el panel de propietarios (etapa 5).
+Para que los dueños puedan crear su cuenta, el registro público de Supabase debe estar activado (ver «Panel del propietario»). Las cuentas nuevas son siempre de propietario: el rol `admin` solo se da con el SQL de arriba.
 
 ## Dar de alta un negocio
 
@@ -110,7 +143,7 @@ En `/admin` > *Nuevo negocio*. Reglas: solo negocios reales; datos que el propio
   ```
   Guarda esos archivos fuera del repositorio (no los subas a GitHub: contienen datos personales).
 - **Restaurar:** en un proyecto vacío, aplica primero el esquema y luego los datos con `psql "$DB_URL" -f archivo.sql`.
-- Las fotos (Supabase Storage, a partir de la etapa 5) se copian aparte desde el panel de Supabase o con su API.
+- Las fotos (Supabase Storage) se copian aparte desde el panel de Supabase o con su API.
 
 ## Mantenimiento
 
@@ -127,6 +160,8 @@ En `/admin` > *Nuevo negocio*. Reglas: solo negocios reales; datos que el propio
 
 ```
 src/app/[lang]/        páginas públicas (portada, buscar, categorias, negocio/[slug], anadir-negocio, reclamar-ficha, solicitud-datos, impressum, privacidad)
+src/app/[lang]/propietarios/  panel del propietario (acceso, registro, reclamar, verificar, negocio/[id]: datos, fotos, promociones, estadísticas, plan)
+src/app/api/auth/      vuelta desde los emails de confirmación y de nueva contraseña
 src/app/admin/         panel de administración
 src/app/api/ir/        registro de clics y redirección a WhatsApp, teléfono, web…
 src/app/api/cron/      tarea programada de descubrimiento y limpieza

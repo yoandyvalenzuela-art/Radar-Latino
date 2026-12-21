@@ -1,5 +1,6 @@
 import "server-only";
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { serviceClient } from "@/lib/supabase/service";
 import { env } from "@/lib/env";
 import { notifyAdmin } from "@/lib/notify";
 import { buildOverpassQuery, fetchOverpass, OSM_LICENSE, parseOverpass } from "./osm";
@@ -8,11 +9,7 @@ import { DEFAULT_WEIGHTS, visibilityScore } from "./visibility";
 import { GOOGLE_QUERIES, textSearchPlaceIds } from "./google";
 import { hasStrongSignal } from "./signals";
 
-export function serviceClient(): SupabaseClient {
-  const key = process.env.SUPABASE_SECRET_KEY;
-  if (!key) throw new Error("Falta SUPABASE_SECRET_KEY (necesaria para el descubrimiento automático).");
-  return createClient(env.supabaseUrl, key, { auth: { persistSession: false, autoRefreshToken: false } });
-}
+export { serviceClient };
 
 export const userAgent = () => `RadarLatino-descubrimiento/1.0 (+${env.siteUrl})`;
 

@@ -16,6 +16,10 @@ const content: Record<"es" | "de", Section[]> = {
     { h: "Formularios", p: [
       "Cuando propones un negocio o reclamas una ficha guardamos los datos del formulario para revisar la solicitud y responderte (art. 6.1.b y 6.1.f RGPD). Se borran a los 12 meses de cerrar la solicitud, salvo que pasen a formar parte de una ficha con tu acuerdo.",
     ] },
+    { h: "Cuentas de propietario", p: [
+      "Si creas una cuenta para gestionar tu negocio guardamos tu nombre, tu email y una contraseña cifrada (art. 6.1.b RGPD). Para comprobar que gestionas el negocio podemos enviar un código al email público de la ficha o llamar a su teléfono público. Las reclamaciones se guardan con tus datos hasta 12 meses después de resolverlas.",
+      "Los cambios que haces en la ficha quedan registrados (quién y cuándo) para poder corregir errores o abusos. Puedes borrar tu cuenta en cualquier momento desde «Mi cuenta»: se eliminan tu cuenta, tus reclamaciones y tu acceso a las fichas.",
+    ] },
     { h: "Datos de negocios", p: [
       "Publicamos datos comerciales que los propios negocios han hecho públicos (nombre, dirección comercial, teléfono, web), por interés legítimo en dar visibilidad a pequeños negocios (art. 6.1.f RGPD). Registramos de qué fuente procede cada dato.",
       "Cuando publicamos una ficha que no nos ha enviado el propio negocio, se lo comunicamos en el plazo de un mes (art. 14 RGPD). El negocio puede corregir, oponerse o pedir la retirada en cualquier momento.",
@@ -35,6 +39,10 @@ const content: Record<"es" | "de", Section[]> = {
     ] },
     { h: "Formulare", p: [
       "Wenn du ein Unternehmen vorschlägst oder einen Eintrag übernehmen möchtest, speichern wir die Formulardaten, um die Anfrage zu prüfen und dir zu antworten (Art. 6 Abs. 1 lit. b und f DSGVO). Sie werden 12 Monate nach Abschluss der Anfrage gelöscht, sofern sie nicht mit deinem Einverständnis Teil eines Eintrags werden.",
+    ] },
+    { h: "Inhaberkonten", p: [
+      "Wenn du ein Konto zur Verwaltung deines Unternehmens erstellst, speichern wir deinen Namen, deine E-Mail-Adresse und ein verschlüsseltes Passwort (Art. 6 Abs. 1 lit. b DSGVO). Um zu prüfen, dass du das Unternehmen verwaltest, können wir einen Code an die öffentliche E-Mail-Adresse des Eintrags senden oder die öffentliche Telefonnummer anrufen. Anfragen werden mit deinen Daten bis zu 12 Monate nach ihrer Bearbeitung gespeichert.",
+      "Änderungen am Eintrag werden protokolliert (wer und wann), um Fehler oder Missbrauch korrigieren zu können. Du kannst dein Konto jederzeit unter „Mein Konto“ löschen: Konto, Anfragen und Zugriff auf Einträge werden entfernt.",
     ] },
     { h: "Unternehmensdaten", p: [
       "Wir veröffentlichen geschäftliche Angaben, die die Unternehmen selbst öffentlich gemacht haben (Name, Geschäftsadresse, Telefon, Website), aufgrund unseres berechtigten Interesses, kleinen Unternehmen Sichtbarkeit zu geben (Art. 6 Abs. 1 lit. f DSGVO). Zu jeder Angabe speichern wir die Quelle.",
