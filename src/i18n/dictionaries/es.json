@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "VECINO · Negocios latinos en Alemania",
+    "title": "RADAR LATINO · Negocios latinos en Alemania",
     "description": "Descubre pequeños negocios latinos en Alemania: restaurantes, tiendas, profesionales y servicios en español cerca de ti."
   },
   "nav": {
@@ -26,7 +26,7 @@
     "title": "Buscar negocios",
     "resultsFor": "Resultados",
     "noResultsTitle": "Todavía no hay negocios publicados con esta búsqueda.",
-    "noResultsBody": "Vecino acaba de empezar y solo publicamos negocios reales y revisados. ¿Conoces uno que debería estar aquí?",
+    "noResultsBody": "Radar Latino acaba de empezar y solo publicamos negocios reales y revisados. ¿Conoces uno que debería estar aquí?",
     "unknownCity": "Aún no cubrimos «{city}». Por ahora estamos en: {cities}.",
     "distance": "a {km} km",
     "subcategories": "Afina la búsqueda"
@@ -35,7 +35,7 @@
     "categoriesTitle": "Explora por categoría",
     "allCategories": "Ver todas las categorías",
     "recentTitle": "Recién descubiertos",
-    "howTitle": "Cómo funciona Vecino",
+    "howTitle": "Cómo funciona Radar Latino",
     "how1Title": "Descubrimos",
     "how1Body": "Buscamos pequeños negocios latinos con poca presencia en Internet, en fuentes públicas y legales.",
     "how2Title": "Revisamos",
@@ -43,16 +43,16 @@
     "how3Title": "Te conectamos",
     "how3Body": "Contactas directamente con el negocio por WhatsApp, teléfono o formulario. Sin intermediarios ni comisiones.",
     "ownerTitle": "¿Tienes un negocio latino en Alemania?",
-    "ownerBody": "Aparece gratis en Vecino o reclama la ficha que ya existe para gestionarla tú."
+    "ownerBody": "Aparece gratis en Radar Latino o reclama la ficha que ya existe para gestionarla tú."
   },
   "categories": {
     "title": "Categorías",
-    "intro": "Todas las categorías de Vecino. Elige una para ver los negocios publicados."
+    "intro": "Todas las categorías de Radar Latino. Elige una para ver los negocios publicados."
   },
   "forms": {
     "required": "Obligatorio",
     "optional": "opcional",
-    "privacy": "He leído la <a>política de privacidad</a> y acepto que Vecino guarde estos datos para revisar la solicitud.",
+    "privacy": "He leído la <a>política de privacidad</a> y acepto que Radar Latino guarde estos datos para revisar la solicitud.",
     "send": "Enviar",
     "sending": "Enviando…",
     "errorSummary": "Revisa los campos marcados.",
@@ -81,7 +81,7 @@
   },
   "claim": {
     "title": "Reclamar una ficha",
-    "intro": "Si tu negocio ya aparece en Vecino, o quieres gestionarlo tú cuando lo publiquemos, déjanos tus datos. Comprobaremos que eres responsable del negocio antes de darte acceso.",
+    "intro": "Si tu negocio ya aparece en Radar Latino, o quieres gestionarlo tú cuando lo publiquemos, déjanos tus datos. Comprobaremos que eres responsable del negocio antes de darte acceso.",
     "businessName": "Nombre del negocio",
     "city": "Ciudad",
     "yourName": "Tu nombre",
@@ -133,7 +133,7 @@
     "claim": "Reclama esta ficha para gestionarla",
     "correct": "Corregir o retirar esta ficha",
     "contactTitle": "Escribe al negocio",
-    "contactIntro": "Tu mensaje llega directamente al email del negocio. Vecino no cobra comisiones.",
+    "contactIntro": "Tu mensaje llega directamente al email del negocio. Radar Latino no cobra comisiones.",
     "kind": "Motivo",
     "kindContact": "Consulta",
     "kindQuote": "Pedir presupuesto",
@@ -142,7 +142,7 @@
     "yourEmail": "Tu email",
     "yourPhone": "Tu teléfono",
     "message": "Mensaje",
-    "contactPrivacy": "Acepto que Vecino envíe estos datos al negocio y los guarde 90 días. Ver <a>privacidad</a>.",
+    "contactPrivacy": "Acepto que Radar Latino envíe estos datos al negocio y los guarde 90 días. Ver <a>privacidad</a>.",
     "sent": "Mensaje enviado.",
     "sentBody": "El negocio te responderá directamente.",
     "sourceOsm": "Algunos datos proceden de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL).",
@@ -161,11 +161,11 @@
       "en": "Inglés",
       "pt": "Portugués"
     },
-    "whatsappText": "Hola, os he encontrado en Vecino."
+    "whatsappText": "Hola, os he encontrado en Radar Latino."
   },
   "dataRequest": {
     "title": "Corregir o retirar una ficha",
-    "intro": "Si eres responsable de un negocio que aparece en Vecino, o un dato es incorrecto, cuéntanos qué quieres cambiar. Respondemos en un máximo de 30 días.",
+    "intro": "Si eres responsable de un negocio que aparece en Radar Latino, o un dato es incorrecto, cuéntanos qué quieres cambiar. Respondemos en un máximo de 30 días.",
     "business": "Negocio",
     "kind": "Qué necesitas",
     "rectification": "Corregir datos",

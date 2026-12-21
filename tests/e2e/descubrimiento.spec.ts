@@ -102,13 +102,13 @@ test("el administrador revisa la cola, descarta uno y crea la ficha del otro", a
 test("precios de los planes y estadísticas", async ({ page }) => {
   await login(page);
   await page.goto("/admin/planes");
-  await page.getByLabel("VECINO PRO (€/mes)").fill("21,50");
+  await page.getByLabel("RADAR LATINO PRO (€/mes)").fill("21,50");
   await page.getByRole("button", { name: "Guardar precios" }).click();
   await expect(page.getByText("Precios guardados.")).toBeVisible();
-  await expect(page.getByLabel("VECINO PRO (€/mes)")).toHaveValue("21.50");
-  await page.getByLabel("VECINO PRO (€/mes)").fill("-3");
+  await expect(page.getByLabel("RADAR LATINO PRO (€/mes)")).toHaveValue("21.50");
+  await page.getByLabel("RADAR LATINO PRO (€/mes)").fill("-3");
   await page.getByRole("button", { name: "Guardar precios" }).click();
-  await expect(page.getByLabel("VECINO PRO (€/mes)")).toHaveValue("21.50");
+  await expect(page.getByLabel("RADAR LATINO PRO (€/mes)")).toHaveValue("21.50");
 
   await page.goto("/admin/estadisticas");
   await expect(page.getByRole("heading", { name: "Estadísticas" })).toBeVisible();

@@ -37,7 +37,7 @@ export default async function StatsPage({ searchParams }: PageProps<"/admin/esta
           </tbody>
         </table>
       </div>
-      <a href={`data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`} download={`vecino-estadisticas-${days}d.csv`} className="inline-block rounded-full border border-sand bg-white px-4 py-2 text-sm hover:bg-sand">Descargar CSV</a>
+      <a href={`data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`} download={`radar-latino-estadisticas-${days}d.csv`} className="inline-block rounded-full border border-sand bg-white px-4 py-2 text-sm hover:bg-sand">Descargar CSV</a>
       <p className="text-xs text-muted">Sin cookies ni direcciones IP: solo recuentos por día y tipo de clic.</p>
     </div>
   );

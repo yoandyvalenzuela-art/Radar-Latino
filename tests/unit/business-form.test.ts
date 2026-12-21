@@ -62,7 +62,7 @@ describe("buildTarget", () => {
     social_links: { instagram: "https://instagram.com/x" }, street_address: "Calle 1", postal_code: "70173", show_address: true, city: "Stuttgart", coords: null,
   };
   it("construye WhatsApp con mensaje en el idioma del visitante", () => {
-    expect(buildTarget("whatsapp", b, { lang: "de" })).toBe(`https://wa.me/491512345678?text=${encodeURIComponent("Hallo, ich habe euch auf Vecino gefunden.")}`);
+    expect(buildTarget("whatsapp", b, { lang: "de" })).toBe(`https://wa.me/491512345678?text=${encodeURIComponent("Hallo, ich habe euch auf Radar Latino gefunden.")}`);
   });
   it("no inventa destinos que el negocio no tiene", () => {
     expect(buildTarget("online_shop", b, { lang: "es" })).toBeNull();

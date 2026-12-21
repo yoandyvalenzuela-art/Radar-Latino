@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 
-export const ADMIN = { email: "admin-e2e@vecino.test", password: "prueba-admin-1234" };
+export const ADMIN = { email: "admin-e2e@radarlatino.test", password: "prueba-admin-1234" };
 
 /** Crea (si no existe) un administrador de pruebas en la base de datos local. */
 export default async function globalSetup() {

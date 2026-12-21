@@ -14,7 +14,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5">
       <LogoMark />
-      <span className={`text-xl font-extrabold tracking-[0.18em] text-forest ${compact ? "hidden min-[420px]:inline" : ""}`}>VECINO</span>
+      <span className={`whitespace-nowrap text-lg font-extrabold tracking-[0.12em] text-forest sm:text-xl sm:tracking-[0.18em] ${compact ? "hidden min-[420px]:inline" : ""}`}>RADAR LATINO</span>
     </span>
   );
 }

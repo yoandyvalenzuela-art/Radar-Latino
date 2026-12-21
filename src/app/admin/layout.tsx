@@ -6,7 +6,7 @@ import { Logo } from "@/components/Logo";
 
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 
-export const metadata: Metadata = { title: "Administración · VECINO", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Administración · RADAR LATINO", robots: { index: false, follow: false } };
 
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (

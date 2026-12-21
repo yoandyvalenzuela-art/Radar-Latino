@@ -10,7 +10,7 @@ const content: Record<"es" | "de", Section[]> = {
   es: [
     { h: "Responsable", p: ["El responsable del tratamiento es la persona indicada en el Impressum."] },
     { h: "Visitas a la web", p: [
-      "Vecino no usa cookies de seguimiento ni herramientas de publicidad. El proveedor de alojamiento registra datos técnicos (dirección IP, fecha, página solicitada) para servir la web y protegerla de ataques, durante un tiempo limitado (art. 6.1.f RGPD).",
+      "Radar Latino no usa cookies de seguimiento ni herramientas de publicidad. El proveedor de alojamiento registra datos técnicos (dirección IP, fecha, página solicitada) para servir la web y protegerla de ataques, durante un tiempo limitado (art. 6.1.f RGPD).",
       "Las estadísticas de visitas de cada ficha se cuentan de forma agregada, sin guardar la IP ni identificar a la persona.",
     ] },
     { h: "Formularios", p: [
@@ -30,7 +30,7 @@ const content: Record<"es" | "de", Section[]> = {
   de: [
     { h: "Verantwortlicher", p: ["Verantwortlich für die Datenverarbeitung ist die im Impressum genannte Person."] },
     { h: "Besuch der Website", p: [
-      "Vecino verwendet keine Tracking-Cookies und keine Werbe-Tools. Der Hosting-Anbieter protokolliert technische Daten (IP-Adresse, Datum, aufgerufene Seite), um die Website auszuliefern und vor Angriffen zu schützen, für begrenzte Zeit (Art. 6 Abs. 1 lit. f DSGVO).",
+      "Radar Latino verwendet keine Tracking-Cookies und keine Werbe-Tools. Der Hosting-Anbieter protokolliert technische Daten (IP-Adresse, Datum, aufgerufene Seite), um die Website auszuliefern und vor Angriffen zu schützen, für begrenzte Zeit (Art. 6 Abs. 1 lit. f DSGVO).",
       "Besuche einzelner Einträge werden nur zusammengefasst gezählt, ohne IP-Adresse und ohne Personenbezug.",
     ] },
     { h: "Formulare", p: [

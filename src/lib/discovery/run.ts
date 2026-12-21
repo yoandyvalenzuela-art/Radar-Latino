@@ -14,7 +14,7 @@ export function serviceClient(): SupabaseClient {
   return createClient(env.supabaseUrl, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
-export const userAgent = () => `VECINO-descubrimiento/1.0 (+${env.siteUrl})`;
+export const userAgent = () => `RadarLatino-descubrimiento/1.0 (+${env.siteUrl})`;
 
 type City = { id: number; slug: string; name: string; lat: number; lng: number };
 

@@ -17,7 +17,7 @@ export default defineConfig({
       reuseExistingServer: false,
       env: {
         // En pruebas no hay clave de Resend: el formulario de contacto no exige que el email salga.
-        VECINO_EMAIL_REQUIRED: "false",
+        RADAR_LATINO_EMAIL_REQUIRED: "false",
         // Descubrimiento contra un servidor local que simula OpenStreetMap y la web de un negocio.
         OVERPASS_ENDPOINT: "http://127.0.0.1:3201/api/interpreter",
         CRON_SECRET: "secreto-de-prueba",
