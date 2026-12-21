@@ -2,19 +2,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/supabase/session";
 import { editorOptions } from "@/lib/admin-data";
-import { addOffer, deleteOffer, deletePhoto, uploadPhoto } from "@/lib/admin-actions";
+import { addOffer, deleteOffer, deletePhoto, removeOwner, setBusinessPlan, uploadPhoto } from "@/lib/admin-actions";
 import { photoUrl } from "@/lib/photos";
 import { BusinessEditor, type EditorInitial } from "../BusinessEditor";
 
 const PHOTO_MSG: Record<string, string> = {
-  ok: "Foto subida.", invalida: "La foto debe ser JPG, PNG o WebP de hasta 5 MB.",
+  ok: "Foto subida.", invalida: "La foto debe ser JPG, PNG o WebP de hasta 4 MB.",
   derechos: "Confirma que tienes permiso para publicar la foto.", error: "No se pudo subir la foto.",
 };
 
 export default async function EditBusinessPage({ params, searchParams }: PageProps<"/admin/negocios/[id]">) {
   const { supabase } = await requireAdmin();
   const { id } = await params;
-  const { guardado, foto } = await searchParams;
+  const { guardado, foto, plan } = await searchParams;
   const { data: b } = await supabase
     .from("businesses")
     .select("*, business_categories(category_id), business_translations(*), opening_hours(*), photos(*), sources(*), offers(*)")
@@ -37,6 +37,7 @@ export default async function EditBusinessPage({ params, searchParams }: PagePro
   initial.duplicates = dups ?? [];
   const { data: stats } = await supabase.rpc("admin_stats", { p_days: 30 });
   const mine = (stats ?? []).find((s: { business_id: string }) => s.business_id === b.id) as { views: number; clicks: number; messages: number } | undefined;
+  const { data: owners } = await supabase.rpc("admin_business_owners", { p_business: b.id });
   const photos = [...b.photos].sort((x: { sort_order: number }, y: { sort_order: number }) => x.sort_order - y.sort_order);
 
   return (
@@ -48,6 +49,34 @@ export default async function EditBusinessPage({ params, searchParams }: PagePro
       </div>
       {guardado && <p role="status" className="mb-4 rounded-xl bg-green-50 p-3 text-sm text-green-900">Ficha guardada.</p>}
       {mine && <p className="mb-4 text-sm text-muted">Últimos 30 días: {mine.views} visitas · {mine.clicks} clics · {mine.messages} mensajes</p>}
+
+      <section className="mb-6 space-y-3 rounded-3xl bg-white p-6 ring-1 ring-sand">
+        <h2 className="text-lg font-bold">Plan y propietarios</h2>
+        {plan && <p role="status" className="rounded-xl bg-green-50 p-3 text-sm text-green-900">Plan cambiado.</p>}
+        <form action={setBusinessPlan} className="flex flex-wrap items-end gap-3">
+          <input type="hidden" name="business_id" value={b.id} />
+          <label className="text-sm font-semibold">Plan
+            <select name="plan" aria-label="Plan del negocio" defaultValue={b.plan} className="mt-1 block rounded-xl border border-sand px-3 py-2">
+              <option value="free">Gratis</option><option value="pro">PRO</option><option value="plus">PLUS</option>
+            </select>
+          </label>
+          <button className="rounded-full bg-forest px-4 py-2 text-sm font-semibold text-cream">Cambiar plan</button>
+          <span className="text-xs text-muted">Sin cobros hasta la etapa 6.</span>
+        </form>
+        <ul className="space-y-1 text-sm">
+          {(owners ?? []).map((o: { user_id: string; email: string; full_name: string | null; created_at: string }) => (
+            <li key={o.user_id} className="flex flex-wrap items-center gap-3">
+              <span>{o.full_name ?? "—"} · {o.email} · desde {new Date(o.created_at).toLocaleDateString("es-ES")}</span>
+              <form action={removeOwner}>
+                <input type="hidden" name="business_id" value={b.id} />
+                <input type="hidden" name="user_id" value={o.user_id} />
+                <button className="text-xs text-red-700 hover:underline">Quitar acceso</button>
+              </form>
+            </li>
+          ))}
+          {!owners?.length && <li className="text-muted">Nadie gestiona esta ficha todavía.</li>}
+        </ul>
+      </section>
 
       <section className="mb-6 space-y-3 rounded-3xl bg-white p-6 ring-1 ring-sand">
         <h2 className="text-lg font-bold">Promociones</h2>
@@ -91,7 +120,7 @@ export default async function EditBusinessPage({ params, searchParams }: PagePro
         </div>
         <form action={uploadPhoto} className="flex flex-wrap items-end gap-3">
           <input type="hidden" name="business_id" value={b.id} />
-          <label className="text-sm font-semibold">Foto (JPG, PNG o WebP, máx. 5 MB)
+          <label className="text-sm font-semibold">Foto (JPG, PNG o WebP, máx. 4 MB)
             <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required className="mt-1 block text-sm" />
           </label>
           <label className="text-sm font-semibold">Descripción (ES)<input name="alt_es" className="mt-1 block rounded-xl border border-sand px-2 py-1" /></label>
