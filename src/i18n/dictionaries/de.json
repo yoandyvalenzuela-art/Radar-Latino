@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "VECINO · Lateinamerikanische Unternehmen in Deutschland",
+    "title": "RADAR LATINO · Lateinamerikanische Unternehmen in Deutschland",
     "description": "Entdecke kleine lateinamerikanische Unternehmen in Deutschland: Restaurants, Läden, Selbstständige und Dienstleistungen auf Spanisch in deiner Nähe."
   },
   "nav": {
@@ -26,7 +26,7 @@
     "title": "Unternehmen suchen",
     "resultsFor": "Ergebnisse",
     "noResultsTitle": "Für diese Suche gibt es noch keine veröffentlichten Unternehmen.",
-    "noResultsBody": "Vecino ist gerade gestartet und veröffentlicht nur echte, geprüfte Unternehmen. Kennst du eines, das hier fehlt?",
+    "noResultsBody": "Radar Latino ist gerade gestartet und veröffentlicht nur echte, geprüfte Unternehmen. Kennst du eines, das hier fehlt?",
     "unknownCity": "„{city}“ ist noch nicht dabei. Aktuell sind wir in: {cities}.",
     "distance": "{km} km entfernt",
     "subcategories": "Suche verfeinern"
@@ -35,7 +35,7 @@
     "categoriesTitle": "Nach Kategorie entdecken",
     "allCategories": "Alle Kategorien ansehen",
     "recentTitle": "Neu entdeckt",
-    "howTitle": "So funktioniert Vecino",
+    "howTitle": "So funktioniert Radar Latino",
     "how1Title": "Wir entdecken",
     "how1Body": "Wir suchen kleine lateinamerikanische Unternehmen mit wenig Online-Präsenz – in öffentlichen, rechtlich zulässigen Quellen.",
     "how2Title": "Wir prüfen",
@@ -43,16 +43,16 @@
     "how3Title": "Wir verbinden",
     "how3Body": "Du kontaktierst das Unternehmen direkt per WhatsApp, Telefon oder Formular. Ohne Vermittler, ohne Provision.",
     "ownerTitle": "Du hast ein lateinamerikanisches Unternehmen in Deutschland?",
-    "ownerBody": "Erscheine kostenlos auf Vecino oder übernimm deinen bestehenden Eintrag, um ihn selbst zu verwalten."
+    "ownerBody": "Erscheine kostenlos auf Radar Latino oder übernimm deinen bestehenden Eintrag, um ihn selbst zu verwalten."
   },
   "categories": {
     "title": "Kategorien",
-    "intro": "Alle Kategorien auf Vecino. Wähle eine, um die veröffentlichten Unternehmen zu sehen."
+    "intro": "Alle Kategorien auf Radar Latino. Wähle eine, um die veröffentlichten Unternehmen zu sehen."
   },
   "forms": {
     "required": "Pflichtfeld",
     "optional": "optional",
-    "privacy": "Ich habe die <a>Datenschutzerklärung</a> gelesen und bin einverstanden, dass Vecino diese Daten zur Prüfung der Anfrage speichert.",
+    "privacy": "Ich habe die <a>Datenschutzerklärung</a> gelesen und bin einverstanden, dass Radar Latino diese Daten zur Prüfung der Anfrage speichert.",
     "send": "Senden",
     "sending": "Wird gesendet…",
     "errorSummary": "Bitte prüfe die markierten Felder.",
@@ -81,7 +81,7 @@
   },
   "claim": {
     "title": "Eintrag übernehmen",
-    "intro": "Wenn dein Unternehmen schon auf Vecino ist oder du es nach der Veröffentlichung selbst verwalten möchtest, hinterlasse deine Daten. Wir prüfen, ob du verantwortlich bist, bevor du Zugang erhältst.",
+    "intro": "Wenn dein Unternehmen schon auf Radar Latino ist oder du es nach der Veröffentlichung selbst verwalten möchtest, hinterlasse deine Daten. Wir prüfen, ob du verantwortlich bist, bevor du Zugang erhältst.",
     "businessName": "Name des Unternehmens",
     "city": "Stadt",
     "yourName": "Dein Name",
@@ -133,7 +133,7 @@
     "claim": "Übernimm diesen Eintrag, um ihn zu verwalten",
     "correct": "Eintrag berichtigen oder entfernen",
     "contactTitle": "Schreib dem Unternehmen",
-    "contactIntro": "Deine Nachricht geht direkt an die E-Mail des Unternehmens. Vecino nimmt keine Provision.",
+    "contactIntro": "Deine Nachricht geht direkt an die E-Mail des Unternehmens. Radar Latino nimmt keine Provision.",
     "kind": "Anliegen",
     "kindContact": "Anfrage",
     "kindQuote": "Angebot anfragen",
@@ -142,7 +142,7 @@
     "yourEmail": "Deine E-Mail",
     "yourPhone": "Deine Telefonnummer",
     "message": "Nachricht",
-    "contactPrivacy": "Ich bin einverstanden, dass Vecino diese Daten an das Unternehmen sendet und 90 Tage speichert. Siehe <a>Datenschutz</a>.",
+    "contactPrivacy": "Ich bin einverstanden, dass Radar Latino diese Daten an das Unternehmen sendet und 90 Tage speichert. Siehe <a>Datenschutz</a>.",
     "sent": "Nachricht gesendet.",
     "sentBody": "Das Unternehmen antwortet dir direkt.",
     "sourceOsm": "Einige Angaben stammen aus OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL).",
@@ -161,11 +161,11 @@
       "en": "Englisch",
       "pt": "Portugiesisch"
     },
-    "whatsappText": "Hallo, ich habe euch auf Vecino gefunden."
+    "whatsappText": "Hallo, ich habe euch auf Radar Latino gefunden."
   },
   "dataRequest": {
     "title": "Eintrag berichtigen oder entfernen",
-    "intro": "Wenn du für ein Unternehmen auf Vecino verantwortlich bist oder eine Angabe falsch ist, sag uns, was geändert werden soll. Wir antworten innerhalb von 30 Tagen.",
+    "intro": "Wenn du für ein Unternehmen auf Radar Latino verantwortlich bist oder eine Angabe falsch ist, sag uns, was geändert werden soll. Wir antworten innerhalb von 30 Tagen.",
     "business": "Unternehmen",
     "kind": "Was brauchst du?",
     "rectification": "Angaben berichtigen",

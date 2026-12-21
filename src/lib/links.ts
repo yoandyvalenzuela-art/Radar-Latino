@@ -17,7 +17,7 @@ type Biz = {
   coords: { lat: number; lng: number } | null;
 };
 
-const WA_TEXT = { es: "Hola, os he encontrado en Vecino.", de: "Hallo, ich habe euch auf Vecino gefunden." };
+const WA_TEXT = { es: "Hola, os he encontrado en Radar Latino.", de: "Hallo, ich habe euch auf Radar Latino gefunden." };
 
 export function buildTarget(kind: ClickKind, b: Biz, opts: { net?: string; lang: "es" | "de" }): string | null {
   switch (kind) {

@@ -1,4 +1,4 @@
-# VECINO
+# RADAR LATINO
 
 El escaparate digital de los pequeños negocios latinos en Alemania. Web en español y alemán, hecha con Next.js, Supabase (PostgreSQL) y Tailwind CSS.
 
@@ -118,7 +118,7 @@ En `/admin` > *Nuevo negocio*. Reglas: solo negocios reales; datos que el propio
 - **Dependencias:** una vez al mes, `npm outdated`, actualiza, y ejecuta todas las pruebas antes de publicar.
 - **Plazos RGPD:** el panel muestra arriba las solicitudes pendientes con su fecha límite (30 días).
 - **Mensajes de contacto:** se guardan 90 días. La tarea diaria de descubrimiento los borra sola; si no está configurada, ejecuta una vez al mes en el *SQL Editor*: `select public.purge_old_lead_payloads();`
-- **Emails:** sin `RESEND_API_KEY`, en producción el formulario de contacto de las fichas muestra un error en vez de fingir que envió el mensaje. `VECINO_EMAIL_REQUIRED=false` solo existe para las pruebas automáticas.
+- **Emails:** sin `RESEND_API_KEY`, en producción el formulario de contacto de las fichas muestra un error en vez de fingir que envió el mensaje. `RADAR_LATINO_EMAIL_REQUIRED=false` solo existe para las pruebas automáticas.
 - **Traducciones:** los textos están en `src/i18n/dictionaries/es.json` y `de.json`. Para añadir un idioma: crea el archivo, añádelo en `src/i18n/config.ts` y `src/i18n/dictionaries.ts`.
 - **Precios de los planes:** se cambian en `/admin/planes`. Todavía no se cobra nada (Stripe llega en la etapa 6).
 - **Descubrimiento:** revisa en `/admin/descubrimiento` las *Últimas ejecuciones*; si una falla varias veces, el servidor Overpass puede estar saturado (prueba otro en `OVERPASS_ENDPOINT`, p. ej. `https://overpass.kumi.systems/api/interpreter`).

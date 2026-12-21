@@ -64,7 +64,7 @@ export function BusinessEditor({ initial, cities, categories }: { initial: Edito
         <legend className="px-1 text-lg font-bold">Datos básicos</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <F label="Nombre comercial *" name="name" errors={e}><input id="name" name="name" defaultValue={initial.name} className={input} required /></F>
-          <F label="Dirección web en Vecino (slug)" name="slug" errors={e} hint="Se genera del nombre si lo dejas vacío.">
+          <F label="Dirección web en Radar Latino (slug)" name="slug" errors={e} hint="Se genera del nombre si lo dejas vacío.">
             <input id="slug" name="slug" defaultValue={initial.slug} className={input} />
           </F>
           <F label="Estado *" name="status" errors={e} hint="Solo «Publicado» es visible para el público.">
@@ -185,7 +185,7 @@ export function BusinessEditor({ initial, cities, categories }: { initial: Edito
             <select id="source_kind" name="source_kind" defaultValue={initial.source_kind ?? (initial.submission_id ? "submission" : "")} className={input}>
               <option value="">{initial.id ? "Sin cambios" : "Elige"}</option>
               <option value="owner">El propietario me dio los datos</option>
-              <option value="submission">Propuesta recibida en Vecino</option>
+              <option value="submission">Propuesta recibida en Radar Latino</option>
               <option value="website">Web del propio negocio</option>
               <option value="osm">OpenStreetMap</option>
               <option value="google_places">Google Places (solo como pista)</option>

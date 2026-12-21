@@ -50,12 +50,12 @@ describe("OpenStreetMap", () => {
 });
 
 describe("robots.txt", () => {
-  const ua = "VECINO-descubrimiento/1.0";
+  const ua = "RadarLatino-descubrimiento/1.0";
   it("permite si no hay reglas", () => expect(robotsAllows("", ua)).toBe(true));
   it("respeta Disallow general", () => expect(robotsAllows("User-agent: *\nDisallow: /", ua)).toBe(false));
   it("el grupo específico sustituye al general", () => {
-    expect(robotsAllows("User-agent: *\nDisallow: /\n\nUser-agent: vecino\nAllow: /", ua)).toBe(true);
-    expect(robotsAllows("User-agent: *\nAllow: /\n\nUser-agent: vecino-descubrimiento\nDisallow: /", ua)).toBe(false);
+    expect(robotsAllows("User-agent: *\nDisallow: /\n\nUser-agent: radarlatino\nAllow: /", ua)).toBe(true);
+    expect(robotsAllows("User-agent: *\nAllow: /\n\nUser-agent: radarlatino-descubrimiento\nDisallow: /", ua)).toBe(false);
   });
   it("gana la regla más larga", () => {
     const txt = "User-agent: *\nDisallow: /privado\nAllow: /privado/publico";
@@ -91,13 +91,13 @@ describe("análisis de la web", () => {
     const f = vi.fn(async (u: URL | RequestInfo) =>
       String(u).endsWith("/robots.txt") ? new Response("User-agent: *\nDisallow: /") : new Response("<html></html>", { headers: { "content-type": "text/html" } }),
     );
-    const r = await auditWebsite("ejemplo.test", { userAgent: "VECINO", fetchImpl: f as unknown as typeof fetch });
+    const r = await auditWebsite("ejemplo.test", { userAgent: "RADAR LATINO", fetchImpl: f as unknown as typeof fetch });
     expect(r.checks.blocked_by_robots).toBe(true);
     expect(f).toHaveBeenCalledTimes(1);
   });
   it("web inaccesible", async () => {
     const f = vi.fn(async () => { throw new Error("red"); });
-    const r = await auditWebsite("https://caida.test", { userAgent: "VECINO", fetchImpl: f as unknown as typeof fetch });
+    const r = await auditWebsite("https://caida.test", { userAgent: "RADAR LATINO", fetchImpl: f as unknown as typeof fetch });
     expect(r.checks.reachable).toBe(false);
   });
 });

@@ -18,7 +18,7 @@ export const env = {
   },
   adminEmail: process.env.ADMIN_EMAIL,
   resendApiKey: process.env.RESEND_API_KEY,
-  emailFrom: process.env.EMAIL_FROM ?? "VECINO <onboarding@resend.dev>",
+  emailFrom: process.env.EMAIL_FROM ?? "RADAR LATINO <onboarding@resend.dev>",
   impressum: {
     name: process.env.IMPRESSUM_NAME,
     street: process.env.IMPRESSUM_STREET,

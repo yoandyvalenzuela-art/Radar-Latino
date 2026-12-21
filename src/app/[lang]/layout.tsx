@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   if (!hasLocale(lang)) return {};
   const dict = await getDictionary(lang);
   return {
-    title: { default: dict.meta.title, template: `%s · VECINO` },
+    title: { default: dict.meta.title, template: `%s · RADAR LATINO` },
     description: dict.meta.description,
     metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
     alternates: { languages: { es: "/es", de: "/de" } },

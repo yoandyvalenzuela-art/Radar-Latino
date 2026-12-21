@@ -11,7 +11,7 @@ export function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         {dict.nav.skip}
       </a>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href={`/${lang}`} aria-label="VECINO">
+        <Link href={`/${lang}`} aria-label="RADAR LATINO">
           <Logo compact />
         </Link>
         <nav className="flex items-center gap-1 text-sm font-medium sm:gap-2">

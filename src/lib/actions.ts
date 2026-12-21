@@ -80,20 +80,20 @@ export async function sendContact(_prev: FormState, form: FormData): Promise<For
   const sent = await sendEmail({
     to: b.email,
     replyTo: result.data.email,
-    subject: `${subjects[result.data.kind]} desde Vecino · Neue Anfrage über Vecino`,
+    subject: `${subjects[result.data.kind]} desde Radar Latino · Neue Anfrage über Radar Latino`,
     text: [
-      `${result.data.name} te ha escrito a través de tu ficha en Vecino.`,
+      `${result.data.name} te ha escrito a través de tu ficha en Radar Latino.`,
       "",
       result.data.message,
       "",
       `Email: ${result.data.email}`,
       result.data.phone ? `Teléfono: ${result.data.phone}` : "",
       "",
-      "Responde directamente a este email. Vecino no cobra comisiones.",
+      "Responde directamente a este email. Radar Latino no cobra comisiones.",
     ].filter((l) => l !== null).join("\n"),
   });
   // En producción, si el email no sale, el visitante debe saberlo para usar otro canal.
-  if (!sent && process.env.NODE_ENV === "production" && process.env.VECINO_EMAIL_REQUIRED !== "false") return { status: "error" };
+  if (!sent && process.env.NODE_ENV === "production" && process.env.RADAR_LATINO_EMAIL_REQUIRED !== "false") return { status: "error" };
   return { status: "success" };
 }
 
